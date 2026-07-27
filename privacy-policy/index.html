@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Политика обработки персональных данных | Все Свои парикмахерская</title>
+  <style>
+    .vs-policy {
+      --vs-bg: #f5ead8;
+      --vs-panel: rgba(255, 249, 239, 0.92);
+      --vs-text: #2d2118;
+      --vs-muted: #7e6a59;
+      --vs-line: #e2cdb3;
+      --vs-mint: #e7e0cb;
+      --vs-rose: #ead4c4;
+      --vs-clay: #a85f2a;
+      --vs-caramel: #b7672a;
+      --vs-cocoa: #5b331f;
+      --vs-dark: #17110c;
+      --vs-salon-bg: url("../assets/salon-bg-generated.jpg");
+      background-color: var(--vs-bg);
+      background-image:
+        linear-gradient(90deg, rgba(255, 249, 238, 0.92) 0%, rgba(255, 249, 238, 0.68) 46%, rgba(255, 249, 238, 0.18) 100%),
+        linear-gradient(0deg, rgba(244, 218, 182, 0.36), rgba(255, 249, 238, 0.02)),
+        var(--vs-salon-bg);
+      background-size: cover, cover, cover;
+      background-position: center center, center center, center center;
+      background-attachment: fixed, fixed, fixed;
+      background-repeat: no-repeat;
+      color: var(--vs-text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      letter-spacing: 0;
+      min-height: 100vh;
+      padding: 42px 16px 58px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vs-policy *,
+    .vs-policy *::before,
+    .vs-policy *::after {
+      box-sizing: border-box;
+    }
+
+    .vs-policy-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .vs-policy-header {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 26px;
+      padding-top: 6px;
+    }
+
+    .vs-policy-brand {
+      display: flex;
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    .vs-policy-brand-copy {
+      min-width: 0;
+    }
+
+    .vs-policy-logo {
+      width: 112px;
+      height: 112px;
+      margin-top: 10px;
+      border-radius: 0;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      background: transparent;
+      color: var(--vs-dark);
+      font-size: 34px;
+      font-weight: 800;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    .vs-policy-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .vs-policy-kicker {
+      margin: 0 0 6px;
+      color: var(--vs-clay);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .vs-policy h1,
+    .vs-policy h2 {
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    .vs-policy h1 {
+      max-width: 1100px;
+      margin-left: -128px;
+      font-size: clamp(30px, 3vw, 48px);
+      line-height: 1.08;
+      white-space: nowrap;
+    }
+
+    .vs-policy-title-line {
+      display: inline;
+    }
+
+    .vs-policy .vs-policy-brand-title {
+      display: block;
+      margin: 0 0 10px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--vs-cocoa);
+      box-shadow: none;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(54px, 9vw, 112px) !important;
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: 0;
+      white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    .vs-policy .vs-policy-brand-subtitle {
+      margin: 0 0 10px;
+      color: var(--vs-caramel);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .vs-policy .vs-policy-lead {
+      max-width: none;
+      margin: 0 0 0 8px !important;
+      color: var(--vs-muted);
+      font-size: clamp(14px, 1.22vw, 18px);
+      line-height: 1.55;
+      white-space: nowrap;
+    }
+
+    .vs-policy-card {
+      background: var(--vs-panel);
+      backdrop-filter: blur(5px);
+      border: 1px solid var(--vs-line);
+      border-radius: 8px;
+      box-shadow: 0 24px 60px rgba(91, 51, 31, 0.16);
+      padding: 24px;
+    }
+
+    .vs-policy-requisites {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .vs-policy-requisites div {
+      background: #fffaf1;
+      border: 1px solid var(--vs-line);
+      border-radius: 8px;
+      padding: 13px;
+    }
+
+    .vs-policy-requisites dt {
+      color: var(--vs-muted);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .vs-policy-requisites dd {
+      margin: 0;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .vs-policy-requisites a,
+    .vs-policy a {
+      color: #9b551f;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .vs-policy-requisites a:hover,
+    .vs-policy a:hover {
+      text-decoration: underline;
+    }
+
+    .vs-policy-section {
+      border-top: 1px solid var(--vs-line);
+      padding-top: 22px;
+      margin-top: 22px;
+    }
+
+    .vs-policy-section h2 {
+      font-size: 24px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .vs-policy p,
+    .vs-policy li {
+      color: #4f493f;
+      font-size: 16px;
+      line-height: 1.72;
+    }
+
+    .vs-policy p {
+      margin: 0 0 13px;
+    }
+
+    .vs-policy ul {
+      display: grid;
+      gap: 7px;
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+
+    .vs-policy-note {
+      background: linear-gradient(135deg, #f8e8c9, #e9d2a8);
+      border: 1px solid #cdb88f;
+      border-radius: 8px;
+      padding: 14px;
+      color: #704018;
+      line-height: 1.55;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .vs-policy {
+        background-attachment: scroll, scroll, scroll;
+        background-position: center top, center top, center top;
+        padding: 24px 10px 38px;
+      }
+
+      .vs-policy-brand {
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .vs-policy-logo {
+        width: 78px;
+        height: 78px;
+        margin-top: 0;
+        font-size: 24px;
+      }
+
+      .vs-policy .vs-policy-brand-title {
+        padding: 0;
+        font-size: clamp(38px, 13vw, 58px) !important;
+      }
+
+      .vs-policy h1 {
+        max-width: 390px;
+        margin-top: 18px;
+        margin-left: -96px;
+        font-size: clamp(31px, 9.8vw, 42px);
+        line-height: 1.12;
+        white-space: normal;
+      }
+
+      .vs-policy-title-line {
+        display: block;
+      }
+
+      .vs-policy .vs-policy-lead {
+        max-width: 100%;
+        margin-left: 0 !important;
+        font-size: 17px;
+        white-space: normal;
+      }
+
+      .vs-policy-card {
+        padding: 16px;
+      }
+
+      .vs-policy-requisites {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="vs-policy">
+    <div class="vs-policy-shell">
+      <header class="vs-policy-header">
+        <div class="vs-policy-brand">
+          <div class="vs-policy-logo">
+            <img src="../assets/logo-vse-svoi.png" alt="Все Свои">
+          </div>
+          <div class="vs-policy-brand-copy">
+            <p class="vs-policy-brand-title">Все Свои</p>
+            <p class="vs-policy-brand-subtitle">Парикмахерская</p>
+            <h1>
+              <span class="vs-policy-title-line">Политика обработки</span>
+              <span class="vs-policy-title-line">персональных данных</span>
+            </h1>
+          </div>
+        </div>
+        <p class="vs-policy-lead">
+          Настоящая Политика определяет порядок обработки и защиты персональных
+          данных клиентов парикмахерской «Все Свои».
+        </p>
+      </header>
+
+      <article class="vs-policy-card">
+        <dl class="vs-policy-requisites">
+          <div>
+            <dt>Оператор персональных данных</dt>
+            <dd>Все Свои</dd>
+          </div>
+
+          <div>
+            <dt>Контакты по вопросам персональных данных</dt>
+            <dd><a href="https://t.me/Ivan_tech_spec" target="_blank" rel="noopener">https://t.me/Ivan_tech_spec</a></dd>
+          </div>
+        </dl>
+
+        <section class="vs-policy-section">
+          <h2>1. Общие положения</h2>
+          <p>
+            Парикмахерская «Все Свои» обрабатывает персональные данные клиентов
+            в соответствии с Федеральным законом № 152-ФЗ «О персональных данных»
+            и иными применимыми нормативными актами Российской Федерации.
+          </p>
+          <p>
+            Используя услуги парикмахерской, записываясь на процедуры, оставляя заявку
+            на сайте, в мессенджерах, социальных сетях или по телефону, клиент
+            подтверждает ознакомление с настоящей Политикой.
+          </p>
+        </section>
+
+        <section class="vs-policy-section">
+          <h2>2. Какие данные мы можем обрабатывать</h2>
+          <p>Парикмахерская может обрабатывать следующие персональные данные клиентов:</p>
+          <ul>
+            <li>фамилия, имя, отчество;</li>
+            <li>номер телефона;</li>
+            <li>адрес электронной почты;</li>
+            <li>аккаунт в мессенджерах или социальных сетях;</li>
+            <li>дата и время записи;</li>
+            <li>история посещений и оказанных услуг;</li>
+            <li>информация о предпочтениях клиента по услугам;</li>
+            <li>фотографии результата работы, если клиент дал отдельное согласие;</li>
+            <li>
+              сведения о противопоказаниях, аллергиях или особенностях кожи/волос,
+              если клиент сам сообщил эти данные для безопасного оказания услуги.
+            </li>
+          </ul>
+          <p>
+            Парикмахерская не запрашивает избыточные данные и обрабатывает только ту
+            информацию, которая необходима для записи, оказания услуг, связи с
+            клиентом и выполнения требований законодательства.
+          </p>
+        </section>
+
+        <section class="vs-policy-section">
+          <h2>3. Цели обработки персональных данных</h2>
+          <p>Персональные данные обрабатываются в следующих целях:</p>
+          <ul>
+            <li>запись клиента на услуги;</li>
+            <li>подтверждение, перенос или отмена записи;</li>
+            <li>оказание услуг парикмахерской;</li>
+            <li>ведение клиентской базы;</li>
+            <li>информирование о записи, услугах, акциях и специальных предложениях;</li>
+            <li>получение обратной связи и отзывов;</li>
+            <li>улучшение качества обслуживания;</li>
+            <li>выполнение требований законодательства Российской Федерации.</li>
+          </ul>
+          <p>
+            Рассылка рекламных и информационных сообщений осуществляется только
+            при наличии согласия клиента. Клиент может отказаться от рассылки в
+            любой момент.
+          </p>
+        </section>
+
+        <section class="vs-policy-section">
+          <h2>4. Правовые основания обработки</h2>
+          <p>Обработка персональных данных осуществляется на основании:</p>
+          <ul>
+            <li>согласия клиента на обработку персональных данных;</li>
+            <li>необходимости оказания услуг клиенту;</li>
+            <li>исполнения требований законодательства Российской Федерации;</li>
+            <li>законного интереса парикмахерской в организации записи, обслуживания и обратной связи.</li>
+          </ul>
+        </section>
+
+        <section class="vs-policy-section">
+          <h2>5. Порядок обработки и хранения данных</h2>
+          <p>
+            Парикмахерская может осуществлять сбор, запись, систематизацию, хранение,
+            уточнение, использование, передачу, блокирование, удаление и
+            уничтожение персональных данных.
+          </p>
+          <p>
+            Персональные данные хранятся не дольше, чем это необходимо для целей
+            обработки, либо в течение срока, установленного законодательством РФ.
+          </p>
+          <p>
+            После достижения целей обработки или при отзыве согласия клиента
+            персональные данные подлежат удалению, если иное не предусмотрено законом.
+          </p>
+        </section>
+
+        <section class="vs-policy-section">
+          <h2>6. Передача персональных данных третьим лицам</h2>
+          <p>
+            Парикмахерская не передает персональные данные третьим лицам без согласия
+            клиента, за исключением случаев, предусмотренных законодательством РФ.
+          </p>
+          <p>
+            Персональные данные могут передаваться сервисам записи, CRM-системам,
+            мессенджерам, платежным сервисам и иным подрядчикам только в объеме,
+            необходимом для оказания услуг и организации работы парикмахерской.
+          </p>
+        </section>
+
+        <section class="vs-policy-section">
+          <h2>7. Защита персональных данных</h2>
+          <p>
+            Парикмахерская принимает необходимые организационные и технические меры для
+            защиты персональных данных от неправомерного доступа, изменения,
+            распространения, уничтожения и иных неправомерных действий.
+          </p>
+          <p>
+            Доступ к персональным данным имеют только лица, которым такая
+            информация необходима для выполнения рабочих обязанностей.
+          </p>
+        </section>
+
+        <section class="vs-policy-section">
+          <h2>8. Права клиента</h2>
+          <p>Клиент имеет право:</p>
+          <ul>
+            <li>получать информацию об обработке своих персональных данных;</li>
+            <li>требовать уточнения, блокирования или удаления своих персональных данных;</li>
+            <li>отозвать согласие на обработку персональных данных;</li>
+            <li>отказаться от рекламной рассылки;</li>
+            <li>направить обращение по вопросам обработки персональных данных.</li>
+          </ul>
+          <p>
+            Для реализации своих прав клиент может обратиться по контактам:
+            [телефон, email].
+          </p>
+        </section>
+
+        <section class="vs-policy-section">
+          <h2>9. Фото- и видеоматериалы</h2>
+          <p>
+            Фотографии и видеозаписи клиента, а также результаты оказанных услуг
+            могут использоваться парикмахерской в социальных сетях, на сайте, в рекламе
+            или портфолио только при наличии отдельного согласия клиента.
+          </p>
+          <p>
+            Клиент вправе в любой момент отозвать согласие на использование
+            фото- и видеоматериалов.
+          </p>
+        </section>
+
+        <section class="vs-policy-section">
+          <h2>10. Обработка данных несовершеннолетних</h2>
+          <p>
+            Если услуги оказываются несовершеннолетнему клиенту, персональные
+            данные могут предоставляться его родителем или законным представителем.
+          </p>
+        </section>
+
+        <section class="vs-policy-section">
+          <h2>11. Изменение Политики</h2>
+          <p>
+            Парикмахерская «Все Свои» вправе вносить изменения в настоящую
+            Политику. Актуальная редакция Политики размещается на сайте,
+            в мессенджерах, социальных сетях или предоставляется клиенту по запросу.
+          </p>
+          <p><b>Дата последнего обновления:</b> 01.07.2026</p>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
