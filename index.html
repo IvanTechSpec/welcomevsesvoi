@@ -1,0 +1,1571 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Онлайн-запись | Все Свои парикмахерская</title>
+<meta name="description" content="Онлайн-запись в парикмахерскую Все Свои: выбор услуги, мастера, даты и времени.">
+</head>
+<body>
+<div class="vs-booking" id="vsBookingApp">
+  <div class="vs-shell">
+    <section class="vs-intro" aria-label="Онлайн-запись">
+      <div class="vs-brandline">
+        <div class="vs-logo" data-logo></div>
+        <div>
+          <p class="vs-kicker">Онлайн-запись</p>
+          <h2 class="vs-brand-title">Все Свои</h2>
+          <p class="vs-brand-subtitle">Парикмахерская</p>
+        </div>
+      </div>
+      <p class="vs-lead">
+        Выберите услугу, дату и удобное время. После подтверждения слот будет
+        забронирован автоматически.
+      </p>
+      <div class="vs-notice" data-demo-notice hidden>
+        Сейчас включен демо-режим. Для рабочей записи укажите URL Google Apps Script.
+      </div>
+    </section>
+
+    <section class="vs-workspace">
+      <div class="vs-main">
+        <div class="vs-step">
+          <div class="vs-step-head">
+            <span class="vs-step-num">1</span>
+            <div>
+              <h3>Услуга</h3>
+            </div>
+          </div>
+          <div class="vs-tabs" data-categories aria-label="Категории услуг"></div>
+          <div class="vs-service-grid" data-services></div>
+        </div>
+
+        <div class="vs-step">
+          <div class="vs-step-head">
+            <span class="vs-step-num">2</span>
+            <div>
+              <h3>Мастер и дата</h3>
+            </div>
+          </div>
+          <div class="vs-specialists" data-specialists></div>
+          <div class="vs-date-strip" data-dates aria-label="Выбор даты"></div>
+        </div>
+
+        <div class="vs-step">
+          <div class="vs-step-head">
+            <span class="vs-step-num">3</span>
+            <div>
+              <h3>Свободное время</h3>
+            </div>
+          </div>
+          <div class="vs-slots" data-slots></div>
+        </div>
+
+        <form class="vs-step vs-form" data-form novalidate>
+          <div class="vs-step-head">
+            <span class="vs-step-num">4</span>
+            <div>
+              <h3>Контакты</h3>
+            </div>
+          </div>
+
+          <div class="vs-fields">
+            <label>
+              <span>Имя</span>
+              <input name="clientName" type="text" autocomplete="name" placeholder="Например, Анна" required>
+            </label>
+            <label>
+              <span>Телефон</span>
+              <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+            </label>
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" autocomplete="email" placeholder="name@example.ru">
+            </label>
+            <label>
+              <span>Telegram</span>
+              <input name="telegram" type="text" autocomplete="off" placeholder="@username">
+            </label>
+            <label class="vs-field-wide">
+              <span>Комментарий</span>
+              <textarea name="comment" rows="4" placeholder="Пожелания по записи, если есть"></textarea>
+            </label>
+          </div>
+
+          <label class="vs-consent">
+            <input name="consent" type="checkbox" required>
+            <span>
+              Я согласен(на) на обработку персональных данных и принимаю
+              <a data-privacy-link href="privacy-policy/" target="_blank" rel="noopener">политику конфиденциальности</a>.
+            </span>
+          </label>
+
+          <div class="vs-form-message" data-message aria-live="polite"></div>
+
+          <button class="vs-submit" type="submit" data-submit disabled>
+            <span data-submit-text>Записаться</span>
+          </button>
+        </form>
+      </div>
+
+      <aside class="vs-summary" aria-label="Сводка записи">
+        <div class="vs-summary-inner">
+          <p class="vs-kicker">Ваша запись</p>
+          <dl>
+            <div>
+              <dt>Услуга</dt>
+              <dd data-summary-service>Не выбрана</dd>
+            </div>
+            <div>
+              <dt>Мастер</dt>
+              <dd data-summary-specialist>Любой мастер</dd>
+            </div>
+            <div>
+              <dt>Дата</dt>
+              <dd data-summary-date>Не выбрана</dd>
+            </div>
+            <div>
+              <dt>Время</dt>
+              <dd data-summary-time>Не выбрано</dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </section>
+
+    <section class="vs-success" data-success hidden>
+      <div class="vs-success-mark">✓</div>
+      <h3>Запись создана</h3>
+      <p data-success-text></p>
+      <div class="vs-success-actions">
+        <a class="vs-outline-link" data-cancel-link href="#" target="_blank" rel="noopener">Отменить запись</a>
+        <button class="vs-ghost-button" type="button" data-new-booking>Новая запись</button>
+      </div>
+    </section>
+  </div>
+
+  <iframe class="vs-hidden-frame" name="vsBookingTransport" title="Отправка записи"></iframe>
+</div>
+
+<style>
+  .vs-booking {
+    --vs-bg: #f5ead8;
+    --vs-panel: rgba(255, 249, 239, 0.92);
+    --vs-panel-strong: #fffaf1;
+    --vs-text: #2d2118;
+    --vs-muted: #7e6a59;
+    --vs-line: #e2cdb3;
+    --vs-mint: #e7e0cb;
+    --vs-mint-strong: #cdb88f;
+    --vs-rose: #ead4c4;
+    --vs-clay: #a85f2a;
+    --vs-caramel: #b7672a;
+    --vs-cocoa: #5b331f;
+    --vs-dark: #17110c;
+    --vs-shadow: 0 24px 60px rgba(91, 51, 31, 0.16);
+    --vs-salon-bg: url("assets/salon-bg-generated.jpg");
+    color: var(--vs-text);
+    position: relative;
+    overflow: visible;
+    background-color: var(--vs-bg);
+    background-image:
+      linear-gradient(90deg, rgba(255, 249, 238, 0.92) 0%, rgba(255, 249, 238, 0.68) 46%, rgba(255, 249, 238, 0.18) 100%),
+      linear-gradient(0deg, rgba(244, 218, 182, 0.36), rgba(255, 249, 238, 0.02)),
+      var(--vs-salon-bg);
+    background-size: cover, cover, cover;
+    background-position: center center, center center, center center;
+    background-attachment: fixed, fixed, fixed;
+    background-repeat: no-repeat;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    letter-spacing: 0;
+    min-height: 100vh;
+    padding: 32px 16px;
+  }
+
+  .vs-booking *,
+  .vs-booking *::before,
+  .vs-booking *::after {
+    box-sizing: border-box;
+  }
+
+  .vs-booking button,
+  .vs-booking input,
+  .vs-booking textarea {
+    font: inherit;
+  }
+
+  .vs-shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .vs-intro {
+    display: grid;
+    gap: 20px;
+    margin-bottom: 26px;
+    padding: 20px 0 4px;
+  }
+
+  .vs-brandline {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .vs-logo {
+    width: 112px;
+    height: 112px;
+    flex: 0 0 auto;
+    border-radius: 0;
+    background: transparent;
+    color: var(--vs-dark);
+    display: grid;
+    place-items: center;
+    overflow: visible;
+    font-weight: 700;
+    font-size: 34px;
+    box-shadow: none;
+  }
+
+  .vs-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .vs-kicker {
+    margin: 0 0 6px;
+    color: var(--vs-clay);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .vs-intro h2,
+  .vs-step h3,
+  .vs-success h3 {
+    margin: 0;
+    letter-spacing: 0;
+  }
+
+  .vs-intro h2 {
+    font-size: clamp(54px, 9vw, 112px);
+    line-height: 0.92;
+  }
+
+  .vs-brand-title {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--vs-cocoa);
+    box-shadow: none;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+  }
+
+  .vs-brand-subtitle {
+    margin: 10px 0 0;
+    color: var(--vs-caramel);
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .vs-lead {
+    max-width: 720px;
+    margin: 0;
+    color: var(--vs-muted);
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  .vs-notice {
+    border: 1px solid var(--vs-line);
+    background: rgba(255, 255, 255, 0.48);
+    border-radius: 8px;
+    padding: 9px 13px;
+    color: #504a42;
+    font-size: 14px;
+  }
+
+  .vs-notice {
+    border-radius: 8px;
+    background: #fff7d8;
+    border-color: #edd78f;
+  }
+
+  .vs-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .vs-main {
+    display: grid;
+    gap: 16px;
+  }
+
+  .vs-step,
+  .vs-summary-inner,
+  .vs-success {
+    background: var(--vs-panel);
+    border: 1px solid var(--vs-line);
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+    box-shadow: var(--vs-shadow);
+  }
+
+  .vs-step {
+    padding: 20px;
+  }
+
+  .vs-step-head {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .vs-step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8d4a1e, #bb6c2e);
+    color: #fff8ec;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    font-weight: 800;
+    font-size: 13px;
+  }
+
+  .vs-step h3 {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  .vs-step p {
+    margin: 5px 0 0;
+    color: var(--vs-muted);
+    line-height: 1.45;
+  }
+
+  .vs-tabs,
+  .vs-specialists {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .vs-tab,
+  .vs-specialist,
+  .vs-date,
+  .vs-slot,
+  .vs-ghost-button,
+  .vs-outline-link {
+    border: 1px solid var(--vs-line);
+    background: var(--vs-panel-strong);
+    color: var(--vs-text);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+  }
+
+  .vs-tab,
+  .vs-specialist {
+    padding: 10px 14px;
+    font-weight: 700;
+  }
+
+  .vs-tab:hover,
+  .vs-specialist:hover,
+  .vs-date:hover,
+  .vs-slot:hover,
+  .vs-ghost-button:hover,
+  .vs-outline-link:hover {
+    border-color: var(--vs-mint-strong);
+    transform: translateY(-1px);
+  }
+
+  .vs-tab.is-selected,
+  .vs-specialist.is-selected,
+  .vs-date.is-selected,
+  .vs-slot.is-selected {
+    background: linear-gradient(135deg, #f8e8c9, #e9d2a8);
+    border-color: var(--vs-mint-strong);
+  }
+
+  .vs-service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .vs-service {
+    min-height: 124px;
+    border: 1px solid var(--vs-line);
+    border-radius: 8px;
+    background: var(--vs-panel-strong);
+    padding: 15px;
+    text-align: left;
+    cursor: pointer;
+    display: grid;
+    align-content: space-between;
+    gap: 14px;
+  }
+
+  .vs-service:hover {
+    border-color: var(--vs-mint-strong);
+  }
+
+  .vs-service.is-selected {
+    border-color: #c58d52;
+    background: #fff2df;
+  }
+
+  .vs-service strong {
+    display: block;
+    font-size: 17px;
+    line-height: 1.25;
+  }
+
+  .vs-service span {
+    color: var(--vs-muted);
+    font-size: 14px;
+  }
+
+  .vs-service-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .vs-date-strip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(86px, 1fr));
+    gap: 8px;
+  }
+
+  .vs-date {
+    min-height: 66px;
+    padding: 9px;
+    text-align: left;
+  }
+
+  .vs-date b,
+  .vs-date span {
+    display: block;
+  }
+
+  .vs-date b {
+    font-size: 17px;
+  }
+
+  .vs-date span {
+    color: var(--vs-muted);
+    font-size: 12px;
+    margin-top: 3px;
+  }
+
+  .vs-slots {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    align-content: start;
+    min-height: 48px;
+  }
+
+  .vs-slot {
+    min-height: 44px;
+    font-weight: 800;
+  }
+
+  .vs-empty,
+  .vs-loading {
+    grid-column: 1 / -1;
+    color: var(--vs-muted);
+    background: rgba(255, 255, 255, 0.56);
+    border: 1px dashed var(--vs-line);
+    border-radius: 8px;
+    padding: 14px;
+    line-height: 1.45;
+  }
+
+  .vs-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .vs-fields label {
+    display: grid;
+    gap: 7px;
+  }
+
+  .vs-fields span {
+    color: #5a534b;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .vs-fields input,
+  .vs-fields textarea {
+    width: 100%;
+    border: 1px solid var(--vs-line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--vs-text);
+    padding: 13px 12px;
+    outline: none;
+  }
+
+  .vs-fields textarea {
+    resize: vertical;
+  }
+
+  .vs-fields input:focus,
+  .vs-fields textarea:focus {
+    border-color: var(--vs-mint-strong);
+    box-shadow: 0 0 0 4px rgba(184, 211, 176, 0.28);
+  }
+
+  .vs-field-wide {
+    grid-column: 1 / -1;
+  }
+
+  .vs-consent {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 10px;
+    align-items: start;
+    margin: 15px 0 0;
+    color: #514b43;
+    line-height: 1.45;
+  }
+
+  .vs-consent input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: #6e9d67;
+  }
+
+  .vs-consent a {
+    color: #507d4b;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .vs-form-message {
+    min-height: 24px;
+    margin-top: 12px;
+    color: #8c3d33;
+    line-height: 1.4;
+  }
+
+  .vs-form-message.is-ok {
+    color: #3f7a3b;
+  }
+
+  .vs-submit {
+    width: 100%;
+    min-height: 52px;
+    border: 0;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #8d4a1e, #bb6c2e);
+    color: #fff8ec;
+    margin-top: 10px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .vs-submit:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .vs-summary {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    z-index: 2;
+  }
+
+  .vs-summary-inner {
+    padding: 20px;
+  }
+
+  .vs-summary dl {
+    display: grid;
+    gap: 13px;
+    margin: 0;
+  }
+
+  .vs-summary dl div {
+    border-bottom: 1px solid var(--vs-line);
+    padding-bottom: 12px;
+  }
+
+  .vs-summary dl div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .vs-summary dt {
+    color: var(--vs-muted);
+    font-size: 13px;
+    margin-bottom: 3px;
+  }
+
+  .vs-summary dd {
+    margin: 0;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .vs-success {
+    margin-top: 18px;
+    padding: 26px;
+    text-align: center;
+  }
+
+  .vs-success-mark {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 12px;
+    background: linear-gradient(135deg, #f8e8c9, #e3c28f);
+    color: #704018;
+    font-size: 30px;
+    font-weight: 900;
+  }
+
+  .vs-success p {
+    color: var(--vs-muted);
+    line-height: 1.55;
+    margin: 10px auto 0;
+    max-width: 720px;
+  }
+
+  .vs-success-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .vs-outline-link,
+  .vs-ghost-button {
+    min-height: 44px;
+    padding: 11px 16px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .vs-outline-link {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .vs-hidden-frame {
+    width: 0;
+    height: 0;
+    border: 0;
+    position: absolute;
+    left: -9999px;
+  }
+
+  @media (max-width: 980px) {
+    .vs-workspace {
+      grid-template-columns: 1fr;
+    }
+
+    .vs-summary {
+      position: static;
+      order: -1;
+    }
+
+    .vs-date-strip {
+      grid-template-columns: repeat(5, minmax(84px, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .vs-booking {
+      background-attachment: scroll, scroll, scroll;
+      background-position: center top, center top, center top;
+      padding: 20px 10px;
+    }
+
+    .vs-brandline {
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .vs-logo {
+      width: 78px;
+      height: 78px;
+      font-size: 24px;
+      margin-top: 38px;
+    }
+
+    .vs-intro h2 {
+      font-size: clamp(44px, 16vw, 70px);
+    }
+
+    .vs-brand-title {
+      padding: 0;
+    }
+
+    .vs-lead {
+      font-size: 16px;
+    }
+
+    .vs-step,
+    .vs-summary-inner,
+    .vs-success {
+      padding: 16px;
+    }
+
+    .vs-summary {
+      order: 2;
+    }
+
+    .vs-specialists {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .vs-specialist {
+      width: 100%;
+      padding-left: 8px;
+      padding-right: 8px;
+      text-align: center;
+    }
+
+    .vs-specialist[data-specialist-id="any"] {
+      grid-column: 1 / -1;
+    }
+
+    .vs-service-grid,
+    .vs-fields {
+      grid-template-columns: 1fr;
+    }
+
+    .vs-date-strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .vs-slots {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 390px) {
+    .vs-date-strip,
+    .vs-slots {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    "use strict";
+
+    const CONFIG = {
+      API_URL: "https://script.google.com/macros/s/AKfycbyESpA4EefkU5fPHPvHlqAiICwwAVW4xb_GzNCGEZD035N6AwwlbMu2KpgIx_C7UQLF/exec",
+      LOGO_URL: "assets/logo-vse-svoi.png",
+      PRIVACY_POLICY_URL: "privacy-policy/",
+      SALON_NAME: "Все Свои парикмахерская",
+      SOURCE: "netlify"
+    };
+
+    const DEMO_MODE = !CONFIG.API_URL || CONFIG.API_URL.indexOf("PASTE_") === 0;
+    const BOOTSTRAP_CACHE_KEY = "vsBookingBootstrap:v3";
+    const BOOTSTRAP_CACHE_TTL_MS = 10 * 60 * 1000;
+    const SLOT_CACHE_TTL_MS = 3 * 60 * 1000;
+    const root = document.getElementById("vsBookingApp");
+
+    const state = {
+      services: [],
+      specialists: [],
+      settings: {
+        bookingDaysAhead: 30,
+        minHoursBeforeBooking: 1
+      },
+      category: "",
+      serviceId: "",
+      specialistId: "any",
+      date: "",
+      time: "",
+      slots: [],
+      submitting: false,
+      submitTimeoutId: 0,
+      clientRequestId: "",
+      pendingSlotRequests: {},
+      requestId: 0
+    };
+
+    const els = {
+      logo: root.querySelector("[data-logo]"),
+      demoNotice: root.querySelector("[data-demo-notice]"),
+      categories: root.querySelector("[data-categories]"),
+      services: root.querySelector("[data-services]"),
+      specialists: root.querySelector("[data-specialists]"),
+      dates: root.querySelector("[data-dates]"),
+      slots: root.querySelector("[data-slots]"),
+      form: root.querySelector("[data-form]"),
+      message: root.querySelector("[data-message]"),
+      submit: root.querySelector("[data-submit]"),
+      submitText: root.querySelector("[data-submit-text]"),
+      success: root.querySelector("[data-success]"),
+      successText: root.querySelector("[data-success-text]"),
+      cancelLink: root.querySelector("[data-cancel-link]"),
+      newBooking: root.querySelector("[data-new-booking]"),
+      privacyLink: root.querySelector("[data-privacy-link]"),
+      summaryService: root.querySelector("[data-summary-service]"),
+      summarySpecialist: root.querySelector("[data-summary-specialist]"),
+      summaryDate: root.querySelector("[data-summary-date]"),
+      summaryTime: root.querySelector("[data-summary-time]")
+    };
+
+    const demoData = {
+      ok: true,
+      settings: {
+        bookingDaysAhead: 30,
+        minHoursBeforeBooking: 1
+      },
+      services: [
+        { id: "m_haircut", category: "Мужской зал", name: "Мужская стрижка", price: "от 800 ₽", durationMinutes: 45, sortOrder: 10 },
+        { id: "m_clip_one", category: "Мужской зал", name: "Стрижка машинкой под одну насадку", price: "от 500 ₽", durationMinutes: 30, sortOrder: 20 },
+        { id: "m_model", category: "Мужской зал", name: "Модельная мужская стрижка", price: "от 1 000 ₽", durationMinutes: 60, sortOrder: 30 },
+        { id: "m_beard", category: "Мужской зал", name: "Оформление бороды", price: "от 500 ₽", durationMinutes: 30, sortOrder: 40 },
+        { id: "m_hair_beard", category: "Мужской зал", name: "Стрижка + борода", price: "от 1 300 ₽", durationMinutes: 75, sortOrder: 50 },
+        { id: "m_gray", category: "Мужской зал", name: "Камуфляж седины", price: "от 1 000 ₽", durationMinutes: 45, sortOrder: 60 },
+        { id: "m_wash_style", category: "Мужской зал", name: "Мытье головы + укладка", price: "от 300 ₽", durationMinutes: 20, sortOrder: 70 },
+        { id: "w_haircut", category: "Женский зал", name: "Женская стрижка", price: "от 800 ₽", durationMinutes: 60, sortOrder: 110 },
+        { id: "w_ends", category: "Женский зал", name: "Подравнивание кончиков", price: "от 500 ₽", durationMinutes: 30, sortOrder: 120 },
+        { id: "w_bangs", category: "Женский зал", name: "Стрижка челки", price: "от 300 ₽", durationMinutes: 15, sortOrder: 130 },
+        { id: "w_blowdry", category: "Женский зал", name: "Укладка феном", price: "от 700 ₽", durationMinutes: 45, sortOrder: 140 },
+        { id: "w_color_one", category: "Женский зал", name: "Окрашивание в один тон", price: "от 1 800 ₽", durationMinutes: 120, sortOrder: 150 },
+        { id: "w_toning", category: "Женский зал", name: "Тонирование", price: "от 1 500 ₽", durationMinutes: 90, sortOrder: 160 },
+        { id: "w_highlight", category: "Женский зал", name: "Мелирование", price: "от 2 500 ₽", durationMinutes: 180, sortOrder: 170 }
+      ],
+      specialists: [
+        { id: "anna", name: "Анна", sortOrder: 10 },
+        { id: "maria", name: "Мария", sortOrder: 20 },
+        { id: "elena", name: "Елена", sortOrder: 30 }
+      ]
+    };
+
+    init();
+
+    function init() {
+      renderLogo(CONFIG.LOGO_URL);
+      els.privacyLink.href = CONFIG.PRIVACY_POLICY_URL;
+      els.demoNotice.hidden = !DEMO_MODE;
+      bindEvents();
+      renderSlotsMessage("Загружаем услуги...");
+      loadBootstrap();
+    }
+
+    function renderLogo(logoUrl) {
+      if (logoUrl) {
+        const img = document.createElement("img");
+        img.src = logoUrl;
+        img.alt = CONFIG.SALON_NAME;
+        img.onerror = function () {
+          els.logo.textContent = "ВС";
+        };
+        els.logo.textContent = "";
+        els.logo.appendChild(img);
+      } else {
+        els.logo.textContent = "ВС";
+      }
+    }
+
+    function bindEvents() {
+      els.categories.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-category]");
+        if (!button) return;
+        state.category = button.dataset.category;
+        state.serviceId = "";
+        state.time = "";
+        state.clientRequestId = "";
+        renderCategories();
+        renderServices();
+        renderSlotsMessage("Выберите услугу, чтобы увидеть свободное время.");
+        updateSummary();
+        updateSubmit();
+      });
+
+      els.services.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-service-id]");
+        if (!button) return;
+        state.serviceId = button.dataset.serviceId;
+        state.time = "";
+        state.clientRequestId = "";
+        renderServices();
+        loadSlots();
+        prefetchNearbySlots();
+        updateSummary();
+        updateSubmit();
+      });
+
+      els.specialists.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-specialist-id]");
+        if (!button) return;
+        state.specialistId = button.dataset.specialistId;
+        state.time = "";
+        state.clientRequestId = "";
+        renderSpecialists();
+        loadSlots();
+        prefetchNearbySlots();
+        updateSummary();
+        updateSubmit();
+      });
+
+      els.dates.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-date]");
+        if (!button) return;
+        state.date = button.dataset.date;
+        state.time = "";
+        state.clientRequestId = "";
+        renderDates();
+        loadSlots();
+        prefetchNearbySlots();
+        updateSummary();
+        updateSubmit();
+      });
+
+      els.slots.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-time]");
+        if (!button) return;
+        state.time = button.dataset.time;
+        renderSlots();
+        updateSummary();
+        updateSubmit();
+      });
+
+      els.form.addEventListener("input", function (event) {
+        if (event.target.name === "phone") {
+          event.target.value = formatPhone(event.target.value);
+        }
+        if (event.target.name === "telegram") {
+          event.target.value = event.target.value.replace(/\s/g, "");
+        }
+        if (!state.submitting) state.clientRequestId = "";
+        updateSubmit();
+      });
+
+      els.form.addEventListener("submit", submitBooking);
+      els.newBooking.addEventListener("click", resetAfterSuccess);
+      els.privacyLink.addEventListener("click", function (event) {
+        event.stopPropagation();
+        if (!els.privacyLink.href) return;
+        event.preventDefault();
+        window.open(els.privacyLink.href, "_blank", "noopener");
+      });
+
+      window.addEventListener("message", function (event) {
+        let data = event.data;
+        if (typeof data === "string") {
+          try {
+            data = JSON.parse(data);
+          } catch (error) {
+            return;
+          }
+        }
+        if (!data || data.source !== "vse-svoi-booking") return;
+        finishSubmit(data);
+      });
+    }
+
+    async function loadBootstrap() {
+      const cached = readCache(BOOTSTRAP_CACHE_KEY, BOOTSTRAP_CACHE_TTL_MS);
+      if (cached && cached.ok) applyBootstrapData(cached);
+
+      try {
+        const data = DEMO_MODE ? demoData : await jsonp("bootstrap", {});
+        if (!data.ok) throw new Error(data.message || "Не удалось загрузить данные.");
+        applyBootstrapData(data);
+        writeCache(BOOTSTRAP_CACHE_KEY, data);
+      } catch (error) {
+        if (cached && cached.ok) return;
+        renderSlotsMessage("Не удалось загрузить услуги. Проверьте URL Apps Script и доступ к Web App.");
+        showMessage(error.message, false);
+      }
+    }
+
+    function applyBootstrapData(data) {
+      state.services = (data.services || []).sort(sortByOrder);
+      state.specialists = (data.specialists || []).sort(sortByOrder);
+      state.settings = Object.assign({}, state.settings, data.settings || {});
+      els.privacyLink.href = CONFIG.PRIVACY_POLICY_URL || state.settings.privacyPolicyUrl || els.privacyLink.href;
+      if (state.settings.logoUrl && !CONFIG.LOGO_URL) renderLogo(state.settings.logoUrl);
+      if (!state.category || getCategories().indexOf(state.category) === -1) state.category = getCategories()[0] || "";
+      if (state.serviceId && !state.services.some(function (service) { return service.id === state.serviceId; })) state.serviceId = "";
+      if (!state.date) state.date = toYmd(new Date());
+
+      renderCategories();
+      renderServices();
+      renderSpecialists();
+      renderDates();
+      if (!state.serviceId) renderSlotsMessage("Выберите услугу, чтобы увидеть свободное время.");
+      else renderSlots();
+      updateSummary();
+      updateSubmit();
+      prefetchNearbySlots();
+    }
+
+    function renderCategories() {
+      els.categories.innerHTML = "";
+      getCategories().forEach(function (category) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "vs-tab" + (category === state.category ? " is-selected" : "");
+        button.dataset.category = category;
+        button.textContent = category;
+        els.categories.appendChild(button);
+      });
+    }
+
+    function renderServices() {
+      els.services.innerHTML = "";
+      state.services
+        .filter(function (service) { return service.category === state.category; })
+        .forEach(function (service) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "vs-service" + (service.id === state.serviceId ? " is-selected" : "");
+          button.dataset.serviceId = service.id;
+          button.innerHTML =
+            "<strong>" + escapeHtml(service.name) + "</strong>" +
+            "<div class=\"vs-service-meta\">" +
+            "<span>" + escapeHtml(service.price) + "</span>" +
+            "<span>" + Number(service.durationMinutes) + " мин</span>" +
+            "</div>";
+          els.services.appendChild(button);
+        });
+    }
+
+    function renderSpecialists() {
+      els.specialists.innerHTML = "";
+      const allButton = specialistButton("any", "Любой мастер");
+      els.specialists.appendChild(allButton);
+      state.specialists.forEach(function (specialist) {
+        els.specialists.appendChild(specialistButton(specialist.id, specialist.name));
+      });
+    }
+
+    function specialistButton(id, label) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "vs-specialist" + (id === state.specialistId ? " is-selected" : "");
+      button.dataset.specialistId = id;
+      button.textContent = label;
+      return button;
+    }
+
+    function renderDates() {
+      const days = Number(state.settings.bookingDaysAhead || state.settings.booking_days_ahead || 30);
+      const count = Math.max(1, Math.min(days, 60));
+      const today = new Date();
+      els.dates.innerHTML = "";
+
+      for (let index = 0; index < count; index += 1) {
+        const date = new Date(today);
+        date.setDate(today.getDate() + index);
+        const ymd = toYmd(date);
+        if (!state.date && index === 0) state.date = ymd;
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "vs-date" + (ymd === state.date ? " is-selected" : "");
+        button.dataset.date = ymd;
+        button.innerHTML =
+          "<b>" + date.toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) + "</b>" +
+          "<span>" + date.toLocaleDateString("ru-RU", { weekday: "short" }) + "</span>";
+        els.dates.appendChild(button);
+      }
+    }
+
+    async function loadSlots(forceRefresh) {
+      if (!state.serviceId || !state.date) return;
+      const currentRequest = state.requestId + 1;
+      state.requestId = currentRequest;
+      const cacheKey = getSlotsCacheKey();
+      const cachedSlots = forceRefresh ? null : readCache(cacheKey, SLOT_CACHE_TTL_MS);
+
+      if (cachedSlots) {
+        state.slots = cachedSlots;
+        renderSlots();
+        return;
+      }
+
+      state.slots = [];
+      renderSlotsMessage("Загружаем свободное время...");
+
+      try {
+        const data = DEMO_MODE
+          ? { ok: true, slots: demoSlots() }
+          : await jsonp("slots", {
+              serviceId: state.serviceId,
+              specialistId: state.specialistId,
+              date: state.date,
+              noCache: forceRefresh ? "true" : ""
+            });
+
+        if (currentRequest !== state.requestId) return;
+        if (!data.ok) throw new Error(data.message || "Не удалось загрузить слоты.");
+        state.slots = data.slots || [];
+        writeCache(cacheKey, state.slots);
+        renderSlots();
+      } catch (error) {
+        if (currentRequest !== state.requestId) return;
+        renderSlotsMessage(error.message || "Не удалось загрузить свободное время.");
+      }
+    }
+
+    function renderSlots() {
+      els.slots.innerHTML = "";
+      if (!state.serviceId) {
+        renderSlotsMessage("Выберите услугу, чтобы увидеть свободное время.");
+        return;
+      }
+      if (!state.slots.length) {
+        renderSlotsMessage("На выбранную дату нет свободного времени. Попробуйте другую дату или мастера.");
+        return;
+      }
+
+      state.slots.forEach(function (slot) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "vs-slot" + (slot.time === state.time ? " is-selected" : "");
+        button.dataset.time = slot.time;
+        button.textContent = slot.time;
+        els.slots.appendChild(button);
+      });
+    }
+
+    function renderSlotsMessage(text) {
+      els.slots.innerHTML = "<div class=\"vs-empty\">" + escapeHtml(text) + "</div>";
+    }
+
+    function prefetchNearbySlots() {
+      if (!state.serviceId || !state.date) return;
+
+      const dates = [];
+      const selected = fromYmd(state.date);
+      for (let offset = 1; offset <= 2; offset += 1) {
+        const date = new Date(selected);
+        date.setDate(selected.getDate() + offset);
+        dates.push(toYmd(date));
+      }
+
+      window.setTimeout(function () {
+        dates.forEach(prefetchSlotsForDate);
+      }, 250);
+    }
+
+    async function prefetchSlotsForDate(date) {
+      if (!state.serviceId || !date) return;
+
+      const cacheKey = getSlotsCacheKey(date);
+      if (readCache(cacheKey, SLOT_CACHE_TTL_MS) || state.pendingSlotRequests[cacheKey]) return;
+
+      state.pendingSlotRequests[cacheKey] = true;
+      try {
+        const data = DEMO_MODE
+          ? { ok: true, slots: demoSlotsForDate(date) }
+          : await jsonp("slots", {
+              serviceId: state.serviceId,
+              specialistId: state.specialistId,
+              date: date
+            });
+
+        if (data && data.ok) writeCache(cacheKey, data.slots || []);
+      } catch (error) {
+        // Фоновая предзагрузка не должна мешать текущей записи.
+      } finally {
+        delete state.pendingSlotRequests[cacheKey];
+      }
+    }
+
+    function submitBooking(event) {
+      event.preventDefault();
+      const validation = validateForm();
+      if (!validation.ok) {
+        showMessage(validation.message, false);
+        updateSubmit();
+        return;
+      }
+
+      if (DEMO_MODE) {
+        showMessage("Для отправки записи замените API_URL на URL опубликованного Google Apps Script.", false);
+        return;
+      }
+
+      const formData = new FormData(els.form);
+      if (!state.clientRequestId) state.clientRequestId = createClientRequestId();
+      const payload = {
+        action: "createBooking",
+        clientRequestId: state.clientRequestId,
+        serviceId: state.serviceId,
+        specialistId: state.specialistId,
+        date: state.date,
+        time: state.time,
+        clientName: String(formData.get("clientName") || "").trim(),
+        phone: normalizePhone(String(formData.get("phone") || "")),
+        email: String(formData.get("email") || "").trim(),
+        telegram: normalizeTelegram(String(formData.get("telegram") || "")),
+        comment: String(formData.get("comment") || "").trim(),
+        consent: formData.get("consent") ? "true" : "false",
+        source: CONFIG.SOURCE
+      };
+
+      state.submitting = true;
+      showMessage("", true);
+      updateSubmit();
+      submitViaIframe(payload);
+    }
+
+    function validateForm() {
+      const formData = new FormData(els.form);
+      const name = String(formData.get("clientName") || "").trim();
+      const phone = normalizePhone(String(formData.get("phone") || ""));
+      const email = String(formData.get("email") || "").trim();
+      const telegram = normalizeTelegram(String(formData.get("telegram") || ""));
+
+      if (!state.serviceId) return { ok: false, message: "Выберите услугу." };
+      if (!state.date) return { ok: false, message: "Выберите дату." };
+      if (!state.time) return { ok: false, message: "Выберите свободное время." };
+      if (name.length < 2) return { ok: false, message: "Укажите имя." };
+      if (!/^7\d{10}$/.test(phone)) return { ok: false, message: "Укажите телефон в формате +7." };
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, message: "Проверьте email." };
+      if (telegram && !/^@[A-Za-z0-9_]{5,32}$/.test(telegram)) return { ok: false, message: "Проверьте Telegram ник." };
+      if (!formData.get("consent")) return { ok: false, message: "Подтвердите согласие на обработку персональных данных." };
+      return { ok: true, message: "" };
+    }
+
+    function submitViaIframe(payload) {
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = CONFIG.API_URL;
+      form.target = "vsBookingTransport";
+      form.acceptCharset = "UTF-8";
+      form.style.display = "none";
+
+      Object.keys(payload).forEach(function (key) {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = payload[key];
+        form.appendChild(input);
+      });
+
+      document.body.appendChild(form);
+      form.submit();
+      form.remove();
+
+      if (state.submitTimeoutId) window.clearTimeout(state.submitTimeoutId);
+      state.submitTimeoutId = window.setTimeout(function () {
+        if (!state.submitting) return;
+        state.submitting = false;
+        state.submitTimeoutId = 0;
+        showMessage("Заявка отправлена, но сайт не получил подтверждение. Если администратор уже получил запись, повторно отправлять форму не нужно.", false);
+        updateSubmit();
+      }, 45000);
+    }
+
+    function finishSubmit(data) {
+      if (state.submitTimeoutId) {
+        window.clearTimeout(state.submitTimeoutId);
+        state.submitTimeoutId = 0;
+      }
+      state.submitting = false;
+      updateSubmit();
+
+      if (!data.ok) {
+        showMessage(data.message || "Не удалось создать запись.", false);
+        loadSlots(true);
+        return;
+      }
+
+      showSuccess(data.booking || {});
+      loadSlots(true);
+    }
+
+    function showSuccess(booking) {
+      const service = booking.serviceName || selectedServiceName();
+      const specialist = booking.specialistName || selectedSpecialistName();
+      const text = [
+        "Вы записаны на " + formatDateHuman(booking.date || state.date),
+        "в " + (booking.time || state.time) + ".",
+        "Услуга: " + service + ".",
+        "Мастер: " + specialist + "."
+      ].join(" ");
+
+      els.successText.textContent = text;
+      if (booking.cancelUrl) {
+        els.cancelLink.href = booking.cancelUrl;
+        els.cancelLink.hidden = false;
+      } else {
+        els.cancelLink.hidden = true;
+      }
+      els.success.hidden = false;
+      els.success.scrollIntoView({ behavior: "smooth", block: "start" });
+      showMessage("", true);
+    }
+
+    function resetAfterSuccess() {
+      state.time = "";
+      state.clientRequestId = "";
+      els.form.reset();
+      els.success.hidden = true;
+      renderSlots();
+      updateSummary();
+      updateSubmit();
+    }
+
+    function updateSummary() {
+      const service = selectedService();
+      els.summaryService.textContent = service
+        ? service.name + " · " + service.price + " · " + Number(service.durationMinutes) + " мин"
+        : "Не выбрана";
+      els.summarySpecialist.textContent = selectedSpecialistName();
+      els.summaryDate.textContent = state.date ? formatDateHuman(state.date) : "Не выбрана";
+      els.summaryTime.textContent = state.time || "Не выбрано";
+    }
+
+    function updateSubmit() {
+      const validation = validateForm();
+      els.submit.disabled = state.submitting || !validation.ok;
+      els.submitText.textContent = state.submitting ? "Отправляем..." : "Записаться";
+    }
+
+    function showMessage(text, ok) {
+      els.message.textContent = text || "";
+      els.message.classList.toggle("is-ok", Boolean(ok));
+    }
+
+    function getCategories() {
+      return state.services.reduce(function (categories, service) {
+        if (categories.indexOf(service.category) === -1) categories.push(service.category);
+        return categories;
+      }, []);
+    }
+
+    function selectedService() {
+      return state.services.find(function (service) { return service.id === state.serviceId; });
+    }
+
+    function selectedServiceName() {
+      const service = selectedService();
+      return service ? service.name : "услуга";
+    }
+
+    function selectedSpecialistName() {
+      if (state.specialistId === "any") return "Любой мастер";
+      const specialist = state.specialists.find(function (item) { return item.id === state.specialistId; });
+      return specialist ? specialist.name : "Любой мастер";
+    }
+
+    function getSlotsCacheKey(date) {
+      return "vsBookingSlots:v4:" + [state.serviceId, state.specialistId, date || state.date].join(":");
+    }
+
+    function createClientRequestId() {
+      if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
+      return "req-" + Date.now() + "-" + Math.floor(Math.random() * 1000000000);
+    }
+
+    function readCache(key, ttl) {
+      try {
+        const raw = window.sessionStorage.getItem(key);
+        if (!raw) return null;
+        const entry = JSON.parse(raw);
+        if (!entry || Date.now() - Number(entry.time || 0) > ttl) {
+          window.sessionStorage.removeItem(key);
+          return null;
+        }
+        return entry.value;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function writeCache(key, value) {
+      try {
+        window.sessionStorage.setItem(key, JSON.stringify({
+          time: Date.now(),
+          value: value
+        }));
+      } catch (error) {
+        // Запись в sessionStorage может быть запрещена браузером.
+      }
+    }
+
+    function sortByOrder(a, b) {
+      return Number(a.sortOrder || 0) - Number(b.sortOrder || 0) || String(a.name || "").localeCompare(String(b.name || ""), "ru");
+    }
+
+    function jsonp(action, params) {
+      return new Promise(function (resolve, reject) {
+        const callbackName = "__vsBookingCallback" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+        const script = document.createElement("script");
+        const url = new URL(CONFIG.API_URL);
+        let finished = false;
+        const timeout = window.setTimeout(function () {
+          cleanup();
+          reject(new Error("Сервер записи не ответил за 15 секунд."));
+        }, 15000);
+
+        url.searchParams.set("action", action);
+        url.searchParams.set("callback", callbackName);
+        Object.keys(params || {}).forEach(function (key) {
+          url.searchParams.set(key, params[key]);
+        });
+
+        window[callbackName] = function (payload) {
+          cleanup();
+          resolve(payload);
+        };
+
+        script.onerror = function () {
+          cleanup();
+          reject(new Error("Сервер записи не отвечает."));
+        };
+
+        script.src = url.toString();
+        document.body.appendChild(script);
+
+        function cleanup() {
+          if (finished) return;
+          finished = true;
+          window.clearTimeout(timeout);
+          delete window[callbackName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+      });
+    }
+
+    function demoSlotsForDate(date) {
+      const previousDate = state.date;
+      state.date = date;
+      const slots = demoSlots();
+      state.date = previousDate;
+      return slots;
+    }
+
+    function demoSlots() {
+      const service = selectedService();
+      if (!service) return [];
+
+      const date = fromYmd(state.date);
+      const weekend = date.getDay() === 0 || date.getDay() === 6;
+      const open = 10 * 60;
+      const close = weekend ? 18 * 60 : 19 * 60;
+      const lunchStart = 14 * 60;
+      const lunchEnd = 15 * 60;
+      const duration = Number(service.durationMinutes || 60);
+      const slots = [];
+
+      for (let min = open; min + duration <= close; min += 15) {
+        if (min < lunchEnd && min + duration > lunchStart) continue;
+        if (min % 60 === 45 && duration > 45) continue;
+        slots.push({ time: minutesToTime(min) });
+      }
+
+      return slots.slice(0, 24);
+    }
+
+    function formatPhone(value) {
+      let digits = value.replace(/\D/g, "");
+      if (digits[0] === "8") digits = "7" + digits.slice(1);
+      if (digits[0] !== "7") digits = "7" + digits;
+      digits = digits.slice(0, 11);
+
+      const parts = [
+        "+7",
+        digits.slice(1, 4),
+        digits.slice(4, 7),
+        digits.slice(7, 9),
+        digits.slice(9, 11)
+      ];
+
+      let result = parts[0];
+      if (parts[1]) result += " (" + parts[1];
+      if (parts[1] && parts[1].length === 3) result += ")";
+      if (parts[2]) result += " " + parts[2];
+      if (parts[3]) result += "-" + parts[3];
+      if (parts[4]) result += "-" + parts[4];
+      return result;
+    }
+
+    function normalizePhone(value) {
+      let digits = value.replace(/\D/g, "");
+      if (digits[0] === "8") digits = "7" + digits.slice(1);
+      if (digits.length === 10) digits = "7" + digits;
+      return digits.slice(0, 11);
+    }
+
+    function normalizeTelegram(value) {
+      const trimmed = value.trim();
+      if (!trimmed) return "";
+      return trimmed[0] === "@" ? trimmed : "@" + trimmed;
+    }
+
+    function toYmd(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return year + "-" + month + "-" + day;
+    }
+
+    function fromYmd(ymd) {
+      const parts = ymd.split("-").map(Number);
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function formatDateHuman(ymd) {
+      return fromYmd(ymd).toLocaleDateString("ru-RU", {
+        day: "numeric",
+        month: "long",
+        weekday: "long"
+      });
+    }
+
+    function minutesToTime(minutes) {
+      const hours = String(Math.floor(minutes / 60)).padStart(2, "0");
+      const mins = String(minutes % 60).padStart(2, "0");
+      return hours + ":" + mins;
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  })();
+</script>
+</body>
+</html>
