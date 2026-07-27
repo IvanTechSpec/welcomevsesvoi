@@ -792,7 +792,7 @@
       LOGO_URL: "assets/logo-vse-svoi.png",
       PRIVACY_POLICY_URL: "privacy-policy/",
       SALON_NAME: "Все Свои парикмахерская",
-      SOURCE: "netlify"
+      SOURCE: "github-pages"
     };
 
     const DEMO_MODE = !CONFIG.API_URL || CONFIG.API_URL.indexOf("PASTE_") === 0;
@@ -1242,7 +1242,7 @@
       state.submitting = true;
       showMessage("", true);
       updateSubmit();
-      submitViaIframe(payload);
+      submitViaJsonp(payload);
     }
 
     function validateForm() {
@@ -1291,6 +1291,23 @@
         showMessage("Заявка отправлена, но сайт не получил подтверждение. Если администратор уже получил запись, повторно отправлять форму не нужно.", false);
         updateSubmit();
       }, 45000);
+    }
+
+    async function submitViaJsonp(payload) {
+      try {
+        const data = await jsonp("createBooking", payload, 45000);
+
+        if (!data || (data.ok && !data.booking)) {
+          throw new Error("Сервер вернул ответ старой версии. Обновите Google Apps Script и создайте новый деплой.");
+        }
+
+        finishSubmit(data);
+      } catch (error) {
+        state.submitting = false;
+        state.submitTimeoutId = 0;
+        showMessage(error.message || "Не удалось получить подтверждение записи.", false);
+        updateSubmit();
+      }
     }
 
     function finishSubmit(data) {
@@ -1425,7 +1442,7 @@
       return Number(a.sortOrder || 0) - Number(b.sortOrder || 0) || String(a.name || "").localeCompare(String(b.name || ""), "ru");
     }
 
-    function jsonp(action, params) {
+    function jsonp(action, params, timeoutMs) {
       return new Promise(function (resolve, reject) {
         const callbackName = "__vsBookingCallback" + Date.now() + "_" + Math.floor(Math.random() * 100000);
         const script = document.createElement("script");
@@ -1434,7 +1451,7 @@
         const timeout = window.setTimeout(function () {
           cleanup();
           reject(new Error("Сервер записи не ответил за 15 секунд."));
-        }, 15000);
+        }, timeoutMs || 15000);
 
         url.searchParams.set("action", action);
         url.searchParams.set("callback", callbackName);
